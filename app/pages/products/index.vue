@@ -38,7 +38,7 @@ const filteredProducts = computed(() => {
         <img :src="product.image" :alt="product.title" />
         <h3>{{ product.title }}</h3>
         <p class="price">${{ product.price.toFixed(2) }}</p>
-        <button class="btn" @click.prevent="addToCart(product)">ใส่ตะกร้า</button>
+        <button class="btn" align="" @click.prevent="addToCart(product)">ใส่ตะกร้า</button>
       </NuxtLink>
     </div>
   </div>
@@ -64,6 +64,8 @@ const filteredProducts = computed(() => {
   gap: 20px;
 }
 .card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 16px;
@@ -83,6 +85,7 @@ const filteredProducts = computed(() => {
   font-size: 15px;
 }
 .price {
+  margin-top: auto;
   color: #00a86b;
   font-weight: bold;
 }

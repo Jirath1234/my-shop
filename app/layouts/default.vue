@@ -64,4 +64,9 @@ const { totalItems } = useCart()
   border-color: #00dc82;
 }
 </style>
-
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+</style>
