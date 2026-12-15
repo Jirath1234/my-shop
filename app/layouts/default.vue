@@ -6,6 +6,7 @@
         <NuxtLink to="/">หน้าแรก</NuxtLink>
         <NuxtLink to="/about">เกี่ยวกับเรา</NuxtLink>
         <NuxtLink to="/contact">ติดต่อเรา</NuxtLink>
+        <NuxtLink to="/products">สินค้า</NuxtLink>
       </div>
     </nav>
 
