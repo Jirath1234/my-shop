@@ -1,5 +1,5 @@
 <script setup>
-const { cart, removeFromCart, totalItems, totalPrice } = useCart()
+const { cart, addToCart, removeFromCart, decreaseQuantity, totalItems, totalPrice } = useCart()
 </script>
 
 <template>
@@ -16,7 +16,12 @@ const { cart, removeFromCart, totalItems, totalPrice } = useCart()
         <img :src="item.image" :alt="item.title" />
         <div class="info">
           <h3>{{ item.title }}</h3>
-          <p>${{ item.price.toFixed(2) }} × {{ item.quantity }}</p>
+                    <p>${{ item.price.toFixed(2) }}</p>
+          <div class="qty">
+            <button @click="decreaseQuantity(item.id)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button @click="addToCart(item)">+</button>
+          </div>
         </div>
         <p class="subtotal">${{ (item.price * item.quantity).toFixed(2) }}</p>
         <button class="remove" @click="removeFromCart(item.id)">ลบ</button>
@@ -71,5 +76,19 @@ const { cart, removeFromCart, totalItems, totalPrice } = useCart()
   font-size: 24px;
   font-weight: bold;
   color: #00a86b;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.qty button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
 }
 </style>

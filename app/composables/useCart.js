@@ -17,6 +17,17 @@ export const useCart = () => {
     cart.value = cart.value.filter((i) => i.id !== id)
   }
 
+    // ลดจำนวนทีละ 1 ถ้าเหลือ 0 ให้ลบออกทั้งแถว
+  const decreaseQuantity = (id) => {
+    const item = cart.value.find((i) => i.id === id)
+    if (!item) return
+    if (item.quantity > 1) {
+      item.quantity--
+    } else {
+      removeFromCart(id)
+    }
+  }
+
   // จำนวนสินค้าทั้งหมด
   const totalItems = computed(() =>
     cart.value.reduce((sum, i) => sum + i.quantity, 0)
@@ -27,5 +38,5 @@ export const useCart = () => {
     cart.value.reduce((sum, i) => sum + i.price * i.quantity, 0)
   )
 
-  return { cart, addToCart, removeFromCart, totalItems, totalPrice }
+   return { cart, addToCart, removeFromCart, decreaseQuantity, totalItems, totalPrice }
 }
