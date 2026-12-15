@@ -1,17 +1,36 @@
 <script setup>
 const { data: products, status, error } = await useFetch('https://fakestoreapi.com/products')
+
+const search = ref('')
+
+const filteredProducts = computed(() => {
+  const keyword = search.value.toLowerCase()
+  return (products.value || []).filter((product) =>
+    product.title.toLowerCase().includes(keyword)
+  )
+})
 </script>
 
 <template>
   <div>
     <h1>สินค้าทั้งหมด</h1>
 
+    <input
+      v-model="search"
+      type="text"
+      placeholder="ค้นหาสินค้า..."
+      class="search"
+    />
+
     <p v-if="status === 'pending'">กำลังโหลด...</p>
     <p v-else-if="error">โหลดข้อมูลไม่สำเร็จ: {{ error.message }}</p>
+    <p v-else-if="filteredProducts.length === 0">
+      ไม่พบสินค้าที่ตรงกับ "{{ search }}"
+    </p>
 
     <div v-else class="grid">
       <NuxtLink
-        v-for="product in products"
+        v-for="product in filteredProducts"
         :key="product.id"
         :to="`/products/${product.id}`"
         class="card"
@@ -25,6 +44,19 @@ const { data: products, status, error } = await useFetch('https://fakestoreapi.c
 </template>
 
 <style scoped>
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.search:focus {
+  outline: none;
+  border-color: #00dc82;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

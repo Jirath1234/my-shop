@@ -45,4 +45,18 @@
 .content {
   padding: 32px;
 }
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.search:focus {
+  outline: none;
+  border-color: #00dc82;
+}
 </style>
+
