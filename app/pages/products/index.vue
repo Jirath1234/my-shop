@@ -1,6 +1,6 @@
 <script setup>
 const { data: products, status, error } = await useFetch('https://fakestoreapi.com/products')
-
+const { addToCart } = useCart()
 const search = ref('')
 
 const filteredProducts = computed(() => {
@@ -38,6 +38,7 @@ const filteredProducts = computed(() => {
         <img :src="product.image" :alt="product.title" />
         <h3>{{ product.title }}</h3>
         <p class="price">${{ product.price.toFixed(2) }}</p>
+        <button class="btn" @click.prevent="addToCart(product)">ใส่ตะกร้า</button>
       </NuxtLink>
     </div>
   </div>
@@ -84,5 +85,18 @@ const filteredProducts = computed(() => {
 .price {
   color: #00a86b;
   font-weight: bold;
+}
+.btn {
+  width: 100%;
+  padding: 8px;
+  background: #00dc82;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover {
+  background: #00b86b;
 }
 </style>

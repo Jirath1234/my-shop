@@ -1,3 +1,7 @@
+<script setup>
+const { totalItems } = useCart()
+</script>
+
 <template>
   <div>
     <nav class="navbar">
@@ -6,6 +10,7 @@
         <NuxtLink to="/">หน้าแรก</NuxtLink>
         <NuxtLink to="/about">เกี่ยวกับเรา</NuxtLink>
         <NuxtLink to="/contact">ติดต่อเรา</NuxtLink>
+        <NuxtLink to="/cart">🛒 ตะกร้า ({{ totalItems }})</NuxtLink>
         <NuxtLink to="/products">สินค้า</NuxtLink>
       </div>
     </nav>
